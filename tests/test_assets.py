@@ -169,6 +169,20 @@ def test_list_get_put_delete(coho: Coho) -> None:
     assert [a.slug for a in assets.list().assets] == ["a-first"]
 
 
+def test_references_names_each_link_by_its_field_pointer(coho: Coho, bff: FakeBff) -> None:
+    assets = dev(coho)
+    photo = assets.upload(png(3, 3), slug="photo", filename="photo.png")
+    assert assets.references(photo.id).incoming == []
+
+    # A link inside a repeater item is named by its pointer, not by the field alone.
+    bff.asset_links[photo.id] = [
+        {"nodeId": "e1", "kind": "entry", "slug": "bridges", "field": "sections/0/image"},
+    ]
+    found = assets.references(photo.id)
+    assert found.total == 1
+    assert [(link.slug, link.field) for link in found.incoming] == [("bridges", "sections/0/image")]
+
+
 def test_a_listed_asset_carries_an_etag_from_its_version(coho: Coho) -> None:
     assets = dev(coho)
     assets.upload(png(2, 2), slug="listed", filename="l.png")

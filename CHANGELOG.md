@@ -6,6 +6,12 @@ All notable changes to `coho-management-sdk`. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `AssetsApi.references(asset_id)`: what links an asset on a ref, entry by entry and the field each
+  one links it from. A link inside a repeater item is named by its pointer, such as
+  `sections/0/image`.
+
 ## [2026.2.10] — 2026-11-27
 
 ### Fixed

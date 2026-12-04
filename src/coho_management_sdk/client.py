@@ -1476,6 +1476,16 @@ class AssetsApi:
         self._r = ref
         self._t = ref._t
 
+    def references(self, asset_id: str) -> m.References:
+        """What links this asset on this ref: entries, and the field each one links it from.
+
+        A link inside a repeater item is named by its pointer, such as ``sections/0/image``.
+        Reports, never refuses, so it answers for an asset the ref has deleted too.
+        """
+        return m.References.from_dict(
+            self._t.get(f"{self._r.path}/assets/{segment(asset_id)}/references").body
+        )
+
     def list(self, *, limit: int | None = None, offset: int | None = None) -> m.AssetPage:
         """One page, in slug order. ``limit`` is 1..1000 (default 100)."""
         body = self._t.get(f"{self._r.path}/assets", params={"limit": limit, "offset": offset}).body

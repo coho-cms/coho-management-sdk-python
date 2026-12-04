@@ -280,6 +280,8 @@ class FakeBff:
         self.blobs: dict[str, bytes] = {}
         self.uploads: dict[str, dict[str, Any]] = {}
         self.assets: dict[str, dict[str, Any]] = {}
+        # What links each asset on the fake ref: {"nodeId", "kind", "slug", "field"} per link.
+        self.asset_links: dict[str, list[dict[str, str]]] = {}
         # The caller's pins in PROJECT, top first (coho-data doc 67). ENTRY reads as live on
         # every ref; any other id as absent, made on a branch and not merged.
         self.pins: list[str] = []
@@ -1359,6 +1361,13 @@ class FakeBff:
         ).respond_with_handler(complete)
         s.expect_request(f"{r}/assets", method="GET").respond_with_handler(list_assets)
         s.expect_request(re.compile(rf"^{re.escape(r)}/assets/{uid}$")).respond_with_handler(one)
+
+        def references(asset_id: str) -> Response:
+            return ok({"id": asset_id, "ref": "dev", "incoming": self.asset_links.get(asset_id, []), "total": len(self.asset_links.get(asset_id, []))})
+
+        s.expect_request(re.compile(rf"^{re.escape(r)}/assets/(?P<id>{uid})/references$")).respond_with_handler(
+            lambda request: references(request.path.split("/")[-2])
+        )
 
     def _install_webhooks(self) -> None:
         """A project's webhooks (coho-data doc 70), kept in memory, and each one's log.
