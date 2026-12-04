@@ -6,6 +6,8 @@ All notable changes to `coho-management-sdk`. The format follows
 
 ## [Unreleased]
 
+## [2026.3.1] — 2026-12-04
+
 ### Added
 
 - `AssetsApi.references(asset_id)`: what links an asset on a ref, entry by entry and the field each
@@ -248,7 +250,8 @@ read-only client that a customer's website installs with a project key.
   Owner-only permissions are applied where the platform has them and skipped where it
   does not.
 
-[Unreleased]: https://github.com/coho-cms/coho-management-sdk-python/compare/release-v2026.2.10...HEAD
+[Unreleased]: https://github.com/coho-cms/coho-management-sdk-python/compare/release-v2026.3.1...HEAD
+[2026.3.1]: https://github.com/coho-cms/coho-management-sdk-python/releases/tag/release-v2026.3.1
 [2026.2.10]: https://github.com/coho-cms/coho-management-sdk-python/releases/tag/release-v2026.2.10
 [2026.2.7]: https://github.com/coho-cms/coho-management-sdk-python/releases/tag/release-v2026.2.7
 [2026.2.4]: https://github.com/coho-cms/coho-management-sdk-python/releases/tag/release-v2026.2.4

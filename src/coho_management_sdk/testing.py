@@ -1363,11 +1363,18 @@ class FakeBff:
         s.expect_request(re.compile(rf"^{re.escape(r)}/assets/{uid}$")).respond_with_handler(one)
 
         def references(asset_id: str) -> Response:
-            return ok({"id": asset_id, "ref": "dev", "incoming": self.asset_links.get(asset_id, []), "total": len(self.asset_links.get(asset_id, []))})
+            return ok(
+                {
+                    "id": asset_id,
+                    "ref": "dev",
+                    "incoming": self.asset_links.get(asset_id, []),
+                    "total": len(self.asset_links.get(asset_id, [])),
+                }
+            )
 
-        s.expect_request(re.compile(rf"^{re.escape(r)}/assets/(?P<id>{uid})/references$")).respond_with_handler(
-            lambda request: references(request.path.split("/")[-2])
-        )
+        s.expect_request(
+            re.compile(rf"^{re.escape(r)}/assets/(?P<id>{uid})/references$")
+        ).respond_with_handler(lambda request: references(request.path.split("/")[-2]))
 
     def _install_webhooks(self) -> None:
         """A project's webhooks (coho-data doc 70), kept in memory, and each one's log.
